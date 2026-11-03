@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+*.log
+node_modules/
+campusconnect-backend/target/
+campusconnect-backend/Users/
