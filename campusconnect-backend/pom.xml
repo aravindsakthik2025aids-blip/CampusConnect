@@ -44,6 +44,11 @@
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
 			<scope>test</scope>
@@ -79,6 +84,7 @@
 					<include>*.html</include>
 					<include>css/**</include>
 					<include>js/**</include>
+					<include>images/**</include>
 				</includes>
 			</resource>
 		</resources>

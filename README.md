@@ -34,20 +34,18 @@ The backend permits localhost frontend origins by default. To configure allowed 
 
 To allow organizer accounts, set `ORGANIZER_SIGNUP_CODE` in the backend environment before starting it. Organizer sign-up is disabled when the variable is unset.
 
-## Deploy to Railway
+## Deploy to Render Free + Neon Free
 
-The root `Dockerfile` builds the Spring Boot application and packages the frontend pages into the same app. The hosted app serves the website and API from one Railway domain; local development can still use Live Server.
+The root `Dockerfile` builds the Spring Boot application and packages the frontend pages into the same app. Render serves the website and API from one HTTPS domain; local development can continue using MySQL.
 
-1. Create a Railway project from this GitHub repository and add a MySQL service.
-2. In the application service, set these variables using Railway's reference picker for the MySQL service:
-   - `DB_URL`: `jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}`
-   - `DB_USERNAME`: `${{MySQL.MYSQLUSER}}`
-   - `DB_PASSWORD`: `${{MySQL.MYSQLPASSWORD}}`
-   - `ORGANIZER_SIGNUP_CODE`: choose a private organizer invitation code
-3. Generate a public domain for the application service. Railway supplies `PORT`; the app listens on that port and binds to the externally reachable interface.
-4. Open the generated HTTPS domain. The event list should load from the same app domain.
+1. Create a Neon Free PostgreSQL project. Copy its connection host, database name, username, and password; keep these private.
+2. In Neon’s connection details, use the PostgreSQL JDBC URL format:
+   `jdbc:postgresql://HOST/DATABASE?sslmode=require`
+3. In Render, create a **Blueprint** from this GitHub repository and select the `render.yaml` file. Choose the free instance.
+4. Set `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `ORGANIZER_SIGNUP_CODE` in the Render service environment. Set `DB_URL` to the Neon JDBC URL and use Neon’s matching username/password. `DB_DRIVER` is configured by the Blueprint.
+5. Deploy and open the generated Render HTTPS URL. The event list and API are served by the same app.
 
-The generated domain is accessible to anyone who has it; this app does not currently have site-wide mentor-only access protection. Do not put real student data in a public demo. Configure database credentials and invitation codes only as Railway variables, never in source control.
+The free Render service sleeps after inactivity and can take around a minute to wake. Neon Free also scales its database to zero when idle. The hosted database is separate from local MySQL, so local accounts/events are not automatically copied. The generated URL is accessible to anyone who has it; the app does not currently have site-wide mentor-only access protection. Keep secrets in provider environment settings, not source control, and do not enter payment details. If either provider asks for payment information, stop and do not continue.
 
 ## Pages
 
