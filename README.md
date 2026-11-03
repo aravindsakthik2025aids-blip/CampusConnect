@@ -34,6 +34,21 @@ The backend permits localhost frontend origins by default. To configure allowed 
 
 To allow organizer accounts, set `ORGANIZER_SIGNUP_CODE` in the backend environment before starting it. Organizer sign-up is disabled when the variable is unset.
 
+## Deploy to Railway
+
+The root `Dockerfile` builds the Spring Boot application and packages the frontend pages into the same app. The hosted app serves the website and API from one Railway domain; local development can still use Live Server.
+
+1. Create a Railway project from this GitHub repository and add a MySQL service.
+2. In the application service, set these variables using Railway's reference picker for the MySQL service:
+   - `DB_URL`: `jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}`
+   - `DB_USERNAME`: `${{MySQL.MYSQLUSER}}`
+   - `DB_PASSWORD`: `${{MySQL.MYSQLPASSWORD}}`
+   - `ORGANIZER_SIGNUP_CODE`: choose a private organizer invitation code
+3. Generate a public domain for the application service. Railway supplies `PORT`; the app listens on that port and binds to the externally reachable interface.
+4. Open the generated HTTPS domain. The event list should load from the same app domain.
+
+The generated domain is accessible to anyone who has it; this app does not currently have site-wide mentor-only access protection. Do not put real student data in a public demo. Configure database credentials and invitation codes only as Railway variables, never in source control.
+
 ## Pages
 
 - `index.html`: browse and search events

@@ -68,6 +68,20 @@
 	<build>
 		<!-- Keep generated files out of OneDrive-synced workspaces so clean can delete them. -->
 		<directory>${campusconnect.build.directory}</directory>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<resource>
+				<directory>${project.basedir}/..</directory>
+				<targetPath>static</targetPath>
+				<includes>
+					<include>*.html</include>
+					<include>css/**</include>
+					<include>js/**</include>
+				</includes>
+			</resource>
+		</resources>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
