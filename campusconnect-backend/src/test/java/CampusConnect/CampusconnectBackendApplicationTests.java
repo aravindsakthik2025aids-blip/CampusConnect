@@ -1,7 +1,9 @@
 package CampusConnect;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -21,6 +23,15 @@ import org.springframework.test.web.servlet.MvcResult;
 class CampusconnectBackendApplicationTests {
     @Autowired
     private MockMvc mockMvc;
+
+    @Test
+    void allowsLocalFrontendOriginsToCallTheApi() throws Exception {
+        mockMvc.perform(options("/api/events")
+                        .header("Origin", "http://localhost:5500")
+                        .header("Access-Control-Request-Method", "GET"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5500"));
+    }
 
     @Test
     void usersCanCreateEventsAndRegisterWithAuthenticatedSessions() throws Exception {

@@ -1,4 +1,4 @@
-const CAMPUSCONNECT_API = "http://localhost:8080/api";
+const CAMPUSCONNECT_API = window.CAMPUSCONNECT_API_BASE_URL.replace(/\/+$/, "");
 const CAMPUSCONNECT_SESSION_KEY = "campusconnect.session";
 
 function getSession() {

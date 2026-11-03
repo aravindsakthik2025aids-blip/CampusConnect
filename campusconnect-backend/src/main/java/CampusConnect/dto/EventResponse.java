@@ -1,3 +1,4 @@
+
 package CampusConnect.dto;
 
 import java.time.LocalDate;
@@ -19,6 +20,7 @@ public record EventResponse(
         String organizerName) {
 
     public static EventResponse from(Event event, int registrationCount) {
+
         return new EventResponse(
                 event.getEventId(),
                 event.getTitle(),
@@ -30,6 +32,7 @@ public record EventResponse(
                 event.getCapacity(),
                 registrationCount,
                 event.getOrganizer().getUserId(),
-                event.getOrganizer().getName());
+                event.getOrganizer().getName()
+        );
     }
 }

@@ -16,17 +16,21 @@ By default the backend connects to `jdbc:mysql://localhost:3306/campusconnect` a
 
 ### 2. Start the backend
 
-Open a terminal in `campusconnect-backend` and run:
+From the project root, run:
 
 ```powershell
-.\mvnw.cmd spring-boot:run
+.\campusconnect-backend\mvnw.cmd -f .\campusconnect-backend\pom.xml spring-boot:run
 ```
 
 The API listens on `http://localhost:8080/api`.
 
 ### 3. Start the frontend
 
-Serve the project root using VS Code Live Server or another static HTTP server, then open `index.html` through that server. The pages call the backend at `http://localhost:8080`; opening the HTML files directly is not supported.
+In VS Code, right-click the root `index.html` and choose **Open with Live Server**. The frontend automatically connects to the backend on port `8080` when served from localhost. Do not open the page using a `file://` URL; use Live Server or another HTTP server.
+
+The API base URL is set in `js/config.js`. For a deployed frontend and backend on separate hosts, set `window.CAMPUSCONNECT_API_BASE_URL` there to the backend API URL, including `/api`.
+
+The backend permits localhost frontend origins by default. To configure allowed origins, set `CAMPUSCONNECT_CORS_ALLOWED_ORIGINS` to a comma-separated list of origin patterns (scheme, host, and optional port; no paths), for example `https://campus.example.edu`.
 
 To allow organizer accounts, set `ORGANIZER_SIGNUP_CODE` in the backend environment before starting it. Organizer sign-up is disabled when the variable is unset.
 
